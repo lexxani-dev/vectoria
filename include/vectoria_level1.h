@@ -1,6 +1,6 @@
-/* vectoria.h – Public API for Vectoria BLAS-like functions */
-#ifndef VECTORIA_H
-#define VECTORIA_H
+/* vectoria_level1.h – Public API for Vectoria BLAS-like level 1 functions */
+#ifndef VECTORIA_LEVEL1_H
+#define VECTORIA_LEVEL1_H
 
 #ifdef __cplusplus
 extern "C"
@@ -18,7 +18,7 @@ extern "C"
      *   incy  – stride (step size) for y; may be negative to traverse backwards
      *
      * Operation:
-     *   result ← result += x[i*incx] * y[i*incy] for i = 0...n-1
+     *   result ← Σ x[i*incx] * y[i*incy] for i = 0...n-1
      *
      * Returns:
      *   The sum of x[i*incx] * y[i*incy] for i = 0...n-1
@@ -205,7 +205,7 @@ extern "C"
     double vct_absum(int n, const double *x, int incx);
 
     /*
-     * Finds the index of the element with the largest absolute value in a double-precision vector.
+     * Finds the index of the first element with the largest absolute value in a double-precision vector.
      *
      * Parameters:
      *   n     – number of elements
@@ -213,10 +213,10 @@ extern "C"
      *   incx  – stride (step size) for x; may be negative to traverse backwards
      *
      * Operation:
-     *   index = argmax_|x[i*incx]| for i = 0...n-1
+     *   index ← argmax(i = 0...n-1) |x[i*incx]|
      *
      * Returns:
-     *   The index (0-based, i in 0...n-1) of the element with the largest absolute value.
+     *   The index (0-based, i in 0...n-1) of the first element with the largest absolute value.
      *
      * Notes:
      *   - x must point to an array of at least 1 + (n-1)*abs(incx) elements.
@@ -231,4 +231,4 @@ extern "C"
 }
 #endif
 
-#endif /* VECTORIA_H */
+#endif /* VECTORIA_LEVEL1_H */
