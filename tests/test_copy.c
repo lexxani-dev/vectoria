@@ -125,6 +125,22 @@ int main(void)
             assert(eq(*py, *pe));
         }
     }
+    {
+        // invalid inputs (n<0, NULL pointers)
+        double x[3] = {1, 2, 3};
+        double y[3] = {10, 20, 30};
+        double y_before[3] = {10, 20, 30};
+
+        vct_copy(-1, x, 1, y, 1);
+        vct_copy(3, NULL, 1, y, 1);
+        vct_copy(3, x, 1, NULL, 1);
+        vct_copy(3, NULL, 1, NULL, 1);
+
+        for (int i = 0; i < 3; i++)
+        {
+            assert(eq(y[i], y_before[i]));
+        }
+    }
     printf("Ok\n");
     return 0;
 }

@@ -14,6 +14,11 @@ int main(void)
     { // n<=0
         double x[5] = {1, 2, 3, 4, 5};
         assert(eq(vct_absum(0, x, 1), 0.00));
+        assert(eq(vct_absum(-3, x, 1), 0.00));
+    }
+    { // negative elements
+        double x[3] = {-1, 2, -3};
+        assert(eq(vct_absum(3, x, 1), 6.00));
     }
     { // inc!=1
         // NOTE:
@@ -22,7 +27,7 @@ int main(void)
         // Required buffer length (assuming pointers refer to the first element used):
         // len_x >= 1 + (n-1)*abs(incx)
         double x[5] = {1, 2, 3, 4, 5};
-        assert(eq(vct_absum(5, x, 2), 9.00));
+        assert(eq(vct_absum(3, x, 2), 9.00));
     }
     { // inc<0
         double x[5] = {1, 2, 3, 4, 5};
@@ -31,6 +36,9 @@ int main(void)
     { // inc=0
         double x[5] = {1, 2, 3, 4, 5};
         assert(eq(vct_absum(5, x, 0), 0.00));
+    }
+    { // NULL pointer
+        assert(eq(vct_absum(3, NULL, 1), 0.00));
     }
     printf("Ok\n");
     return 0;

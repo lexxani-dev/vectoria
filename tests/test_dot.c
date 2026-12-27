@@ -14,6 +14,7 @@ int main(void)
     { // n<=0
         double x[] = {1}, y[] = {2};
         assert(eq(vct_dot(0, x, 1, y, 1), 0.00));
+        assert(eq(vct_dot(-2, x, 1, y, 1), 0.00));
     }
     { // inc!=1
         // NOTE:
@@ -28,10 +29,19 @@ int main(void)
     { // inc<0
         double x[3] = {1, 2, 3}, y[3] = {4, 5, 6};
         assert(eq(vct_dot(3, &x[2], -1, y, 1), 28.0));
+        assert(eq(vct_dot(3, x, 1, &y[2], -1), 28.0));
+        assert(eq(vct_dot(3, &x[2], -1, &y[2], -1), 32.0));
     }
-    { // incx=0 (incy is analogous)
+    { // inc=0
         double x[3] = {1, 2, 3}, y[3] = {4, 5, 6};
         assert(eq(vct_dot(3, x, 0, y, 1), 0.00));
+        assert(eq(vct_dot(3, x, 1, y, 0), 0.00));
+    }
+    { // NULL pointers
+        double x[3] = {1, 2, 3}, y[3] = {4, 5, 6};
+        assert(eq(vct_dot(3, NULL, 1, y, 1), 0.00));
+        assert(eq(vct_dot(3, x, 1, NULL, 1), 0.00));
+        assert(eq(vct_dot(3, NULL, 1, NULL, 1), 0.00));
     }
 
     printf("Ok\n");
